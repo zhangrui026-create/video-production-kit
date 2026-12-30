@@ -1,0 +1,9 @@
+{
+  "files": [
+    {"path": "film_v001.mp4", "is_film": true},
+    {"path": "film_v001.srt", "is_film": false},
+    {"path": "cover_v001.jpg", "is_film": false},
+    {"path": "project/timeline.json", "is_film": false},
+    {"path": "delivery.md", "is_film": false}
+  ]
+}

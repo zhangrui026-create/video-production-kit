@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "width": 1280,
+  "height": 720,
+  "fps": "30",
+  "clips": [
+    {
+      "path": "segments/shot_0001.mp4",
+      "end": 90
+    },
+    {
+      "path": "segments/shot_0002.mp4",
+      "end": 180
+    },
+    {
+      "path": "segments/shot_0003.mp4",
+      "end": 270
+    }
+  ],
+  "mix": null,
+  "subtitles": null
+}

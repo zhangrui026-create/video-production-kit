@@ -1,0 +1,47 @@
+{
+  "fps": "30",
+  "target_frames": 270,
+  "events": [
+    {
+      "id": "S01",
+      "purpose": "建立海岸环境",
+      "source": "A01",
+      "in": 10,
+      "out": 100,
+      "start": 0,
+      "end": 90
+    },
+    {
+      "id": "S02",
+      "purpose": "中段近看环境细节",
+      "source": "A02",
+      "in": 14,
+      "out": 104,
+      "start": 90,
+      "end": 180
+    },
+    {
+      "id": "S03",
+      "purpose": "远景落幅",
+      "source": "A03",
+      "in": 10,
+      "out": 100,
+      "start": 180,
+      "end": 270
+    }
+  ],
+  "sources": {
+    "A01": {
+      "fps": 30,
+      "frames": 114
+    },
+    "A02": {
+      "fps": 30,
+      "frames": 114
+    },
+    "A03": {
+      "fps": 30,
+      "frames": 114
+    }
+  }
+}

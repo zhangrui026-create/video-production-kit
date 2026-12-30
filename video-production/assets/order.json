@@ -1,0 +1,11 @@
+{
+  "inventory": "inventory.json",
+  "budget": "budget.json",
+  "films": {
+    "film_v001.mp4": {
+      "review": "release.json",
+      "proof": "proof.json",
+      "required": ["opening", "layout", "text", "extras"]
+    }
+  }
+}

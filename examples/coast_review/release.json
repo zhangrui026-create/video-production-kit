@@ -1,0 +1,90 @@
+{
+  "export": "film_review.mp4",
+  "sha256": "3aa1bb973ab2cf4aded1cb657daf5d96985d11a8a87f954b6e8aa2fc99310920",
+  "checks": {
+    "decode": {
+      "status": "PASS",
+      "evidence": "FFmpeg -xerror 全音视频流解码通过"
+    },
+    "duration": {
+      "status": "PASS",
+      "evidence": "270 frames @ 30 fps, {'status': 'PASS', 'limit_seconds': '271/30', 'over': [], 'unknown': []}"
+    },
+    "format": {
+      "status": "PASS",
+      "evidence": "H.264 1280×720 30fps，音频轨数 0"
+    },
+    "playback": {
+      "status": "NOT_CHECKED",
+      "evidence": "需正常速度完整回看，含声音、字幕与剪点"
+    },
+    "story": {
+      "status": "NOT_CHECKED",
+      "evidence": ""
+    },
+    "cuts": {
+      "status": "NOT_CHECKED",
+      "evidence": "进入帧 [90, 180]，见 frames.json，待查接缝与动作"
+    },
+    "identity": {
+      "status": "NOT_CHECKED",
+      "evidence": ""
+    },
+    "sound": {
+      "status": "NOT_CHECKED",
+      "evidence": ""
+    },
+    "sync": {
+      "status": "NOT_CHECKED",
+      "evidence": ""
+    },
+    "loudness": {
+      "status": "NOT_APPLICABLE",
+      "evidence": "文件无音轨，仍需确认静音符合要求"
+    },
+    "text": {
+      "status": "NOT_CHECKED",
+      "evidence": ""
+    },
+    "repair": {
+      "status": "NOT_CHECKED",
+      "evidence": ""
+    },
+    "extras": {
+      "status": "NOT_CHECKED",
+      "evidence": ""
+    },
+    "opening": {
+      "status": "NOT_CHECKED",
+      "evidence": ""
+    },
+    "outcome": {
+      "status": "NOT_CHECKED",
+      "evidence": ""
+    },
+    "physics": {
+      "status": "NOT_CHECKED",
+      "evidence": ""
+    },
+    "layout": {
+      "status": "NOT_CHECKED",
+      "evidence": ""
+    },
+    "boundaries": {
+      "status": "NOT_CHECKED",
+      "evidence": "首尾帧 0 / 268 / 269，见 frames.json，待查画面"
+    },
+    "middle_detail": {
+      "status": "NOT_CHECKED",
+      "evidence": ""
+    },
+    "independent_review": {
+      "status": "NOT_CHECKED",
+      "evidence": ""
+    }
+  },
+  "required": [
+    "middle_detail",
+    "independent_review"
+  ]
+}

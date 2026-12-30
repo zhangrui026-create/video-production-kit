@@ -1,0 +1,10 @@
+{
+  "fps": 30,
+  "frames": 270,
+  "cuts": [90, 180],
+  "cut_radius": 3,
+  "marks": [151, 174, 240],
+  "coverage": {
+    "middle_detail": {"ranges": [[151, 175]], "min_run": 24}
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "unit": "points",
+  "categories": {
+    "video": {"limit": null, "approval": null},
+    "voice": {"limit": null, "approval": null}
+  },
+  "entries": []
+}

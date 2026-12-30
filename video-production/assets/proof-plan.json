@@ -1,0 +1,23 @@
+{
+  "fps": 30,
+  "frames": 300,
+  "cuts": [90, 210],
+  "cut_radius": 3,
+  "actions": [[20, 85]],
+  "transitions": [[148, 158]],
+  "marks": [6, 59],
+  "each": [[148, 158]],
+  "coverage": {
+    "demo": {"ranges": [[90, 158], [148, 210]], "min_total": 120}
+  },
+  "regions": {
+    "title": {"window": [206, 300], "reference": 260, "box": [110, 760, 780, 920], "tolerance": "1.0", "start_at": 210, "min_run": 90, "through_last": true}
+  },
+  "layouts": {
+    "title_frame_260": {
+      "width": 390, "safe": [80, 180, 900, 1550],
+      "protect": [[250, 240, 720, 700]],
+      "text": {"title": {"box": [130, 800, 760, 864], "min_px": 18}}
+    }
+  }
+}

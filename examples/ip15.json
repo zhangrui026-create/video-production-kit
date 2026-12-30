@@ -1,0 +1,48 @@
+{
+  "fps": 30,
+  "target_frames": 450,
+  "max_seconds": 15,
+  "sources": {
+    "A01": {
+      "fps": 24,
+      "frames": 120
+    },
+    "A02": {
+      "fps": 30,
+      "frames": 150
+    },
+    "A03": {
+      "fps": 60,
+      "frames": 300
+    }
+  },
+  "events": [
+    {
+      "id": "S01",
+      "source": "A01",
+      "in": 0,
+      "out": 120,
+      "start": 0,
+      "end": 150,
+      "purpose": "拿出蓝色信封"
+    },
+    {
+      "id": "S02",
+      "source": "A02",
+      "in": 0,
+      "out": 150,
+      "start": 150,
+      "end": 300,
+      "purpose": "交接信封"
+    },
+    {
+      "id": "S03",
+      "source": "A03",
+      "in": 0,
+      "out": 300,
+      "start": 300,
+      "end": 450,
+      "purpose": "接稳后抬头"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "通用视频制作 2.3"
+  short_description: "导演选镜、商业版式、字形与按钮实测、预算、自动剪辑和交付验收"
+  default_prompt: "使用 $video-production 按我的要求交付，仅要提示词时直接给正文，实际制作前核对本会话的素材和工具。"

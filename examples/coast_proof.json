@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "file": "film_review.mp4",
+  "sha256": "3aa1bb973ab2cf4aded1cb657daf5d96985d11a8a87f954b6e8aa2fc99310920",
+  "size": [
+    1280,
+    720
+  ],
+  "fps": "30",
+  "frames": 270,
+  "cut_peaks": {
+    "90": {
+      "strongest": 90,
+      "mae": 43.15,
+      "review": false
+    },
+    "180": {
+      "strongest": 180,
+      "mae": 66.987,
+      "review": false
+    }
+  },
+  "coverage": {
+    "middle_detail": {
+      "union": [
+        [
+          151,
+          175
+        ]
+      ],
+      "frames": 24,
+      "seconds": "4/5",
+      "longest": 24,
+      "overlap_removed": 0,
+      "meets": true
+    }
+  },
+  "layouts": {},
+  "regions": {},
+  "failed": [],
+  "layout_advice": {},
+  "review_regions": [],
+  "picks": [
+    0,
+    89,
+    90,
+    151,
+    174,
+    179,
+    180,
+    240,
+    268,
+    269
+  ],
+  "scope": "CFR, declared ranges and geometry. Only @ boxes sample pixels. RGB flags need visual review. No OCR or playback."
+}

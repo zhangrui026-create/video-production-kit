@@ -1,0 +1,92 @@
+{
+  "fps": 30,
+  "target_frames": 1140,
+  "max_seconds": 38,
+  "sources": {
+    "A": {
+      "fps": 30,
+      "frames": 450
+    },
+    "B": {
+      "fps": 30,
+      "frames": 450
+    },
+    "C1": {
+      "fps": 30,
+      "frames": 150
+    },
+    "C2": {
+      "fps": 30,
+      "frames": 150
+    },
+    "C1fix": {
+      "fps": 30,
+      "frames": 60
+    }
+  },
+  "events": [
+    {
+      "id": "S01",
+      "source": "A",
+      "in": 0,
+      "out": 210,
+      "start": 0,
+      "end": 210,
+      "purpose": "开场"
+    },
+    {
+      "id": "S02a",
+      "source": "C1",
+      "in": 0,
+      "out": 90,
+      "start": 210,
+      "end": 300,
+      "purpose": "衔接起段"
+    },
+    {
+      "id": "S02b",
+      "source": "C1fix",
+      "in": 0,
+      "out": 60,
+      "start": 300,
+      "end": 360,
+      "purpose": "修正道具"
+    },
+    {
+      "id": "S03",
+      "source": "B",
+      "in": 0,
+      "out": 210,
+      "start": 360,
+      "end": 570,
+      "purpose": "动作"
+    },
+    {
+      "id": "S04",
+      "source": "C2",
+      "in": 0,
+      "out": 150,
+      "start": 570,
+      "end": 720,
+      "purpose": "衔接回场"
+    },
+    {
+      "id": "S05",
+      "source": "A",
+      "in": 210,
+      "out": 420,
+      "start": 720,
+      "end": 930,
+      "purpose": "结果"
+    },
+    {
+      "id": "S06",
+      "source": "B",
+      "in": 210,
+      "out": 420,
+      "start": 930,
+      "end": 1140,
+      "purpose": "反应"
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "size": [
+    1200,
+    900
+  ],
+  "expected_layouts": [
+    "regular",
+    "long",
+    "peak"
+  ],
+  "layouts": {
+    "regular": {
+      "frame": 0,
+      "basis": "Supplied static prelayout only. Frame zero is a placeholder.",
+      "width": 400,
+      "safe": [
+        60,
+        45,
+        1140,
+        840
+      ],
+      "protect": [
+        [
+          90,
+          180,
+          590,
+          720
+        ]
+      ],
+      "text": {
+        "model": {
+          "box": [
+            660,
+            225,
+            1050,
+            291
+          ]
+        },
+        "spec": {
+          "box": [
+            660,
+            343,
+            987,
+            391
+          ]
+        },
+        "label": {
+          "box": [
+            705,
+            600,
+            1005,
+            654
+          ]
+        }
+      },
+      "buttons": {
+        "cta": {
+          "box": [
+            660,
+            565,
+            1050,
+            675
+          ],
+          "label": "label",
+          "max_offset": [
+            2,
+            2
+          ],
+          "level": "guide"
+        }
+      },
+      "groups": {
+        "column": [
+          "model",
+          "spec",
+          "cta",
+          "label"
+        ]
+      },
+      "gaps": [
+        {
+          "from": "protected-1",
+          "to": "column",
+          "axis": "x",
+          "min": 60,
+          "level": "required"
+        }
+      ],
+      "align": [
+        {
+          "items": [
+            "model",
+            "spec",
+            "cta"
+          ],
+          "edge": "left",
+          "to": 660,
+          "tolerance": 2,
+          "level": "required"
+        }
+      ]
+    },
+    "long": {
+      "frame": 0,
+      "basis": "Supplied static prelayout only. Frame zero is a placeholder.",
+      "width": 400,
+      "safe": [
+        60,
+        45,
+        1140,
+        840
+      ],
+      "protect": [
+        [
+          90,
+          180,
+          590,
+          720
+        ]
+      ],
+      "text": {
+        "model": {
+          "box": [
+            660,
+            225,
+            1050,
+            291
+          ]
+        },
+        "spec": {
+          "box": [
+            660,
+            343,
+            987,
+            391
+          ]
+        },
+        "label": {
+          "box": [
+            690,
+            600,
+            1060,
+            654
+          ]
+        }
+      },
+      "buttons": {
+        "cta": {
+          "box": [
+            660,
+            565,
+            1050,
+            675
+          ],
+          "label": "label",
+          "max_offset": [
+            2,
+            2
+          ],
+          "level": "guide"
+        }
+      },
+      "groups": {
+        "column": [
+          "model",
+          "spec",
+          "cta",
+          "label"
+        ]
+      },
+      "gaps": [
+        {
+          "from": "protected-1",
+          "to": "column",
+          "axis": "x",
+          "min": 60,
+          "level": "required"
+        }
+      ],
+      "align": [
+        {
+          "items": [
+            "model",
+            "spec",
+            "cta"
+          ],
+          "edge": "left",
+          "to": 660,
+          "tolerance": 2,
+          "level": "required"
+        }
+      ]
+    }
+  }
+}

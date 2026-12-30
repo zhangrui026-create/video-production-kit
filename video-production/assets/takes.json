@@ -1,0 +1,10 @@
+{
+  "fps": 30, "target_frames": 150,
+  "sources": {"A01":{"fps":30,"frames":120}, "A02":{"fps":30,"frames":120}},
+  "slots": [
+    {"id":"S01","purpose":"手握门把下压，门打开","frames":90,"needs":["接触到开门"],"timing":{"接触到开门":{"by":90,"min_frames":45}},
+     "takes":[{"source":"A01","in":10,"out":100,"exit":"门开向内","status":"NOT_CHECKED","evidence":"","marks":{"接触到开门":[20,95]}}]},
+    {"id":"S02","purpose":"进入室内，放松肩膀","frames":60,"needs":["反应"],
+     "takes":[{"source":"A02","in":0,"out":60,"entry":"门开向内","status":"NOT_CHECKED","evidence":"","marks":{"反应":[18,54]}}]}
+  ]
+}

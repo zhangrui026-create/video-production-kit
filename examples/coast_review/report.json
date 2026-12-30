@@ -1,0 +1,97 @@
+{
+  "required": [
+    "middle_detail",
+    "independent_review"
+  ],
+  "streams": {
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "start_time": "0.000000",
+      "duration": "9.000000",
+      "size": "3775626"
+    },
+    "streams": [
+      {
+        "index": 0,
+        "codec_name": "h264",
+        "profile": "High",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "sample_aspect_ratio": "1:1",
+        "pix_fmt": "yuv420p",
+        "color_range": "tv",
+        "color_space": "bt709",
+        "field_order": "progressive",
+        "r_frame_rate": "30/1",
+        "avg_frame_rate": "30/1",
+        "time_base": "1/30",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "duration_ts": 270,
+        "duration": "9.000000",
+        "nb_frames": "270",
+        "disposition": {
+          "attached_pic": 0
+        },
+        "tags": {
+          "language": "und"
+        }
+      }
+    ]
+  },
+  "verified": {
+    "fps": "30",
+    "frames": 270
+  },
+  "decode": {
+    "status": "PASS"
+  },
+  "max_seconds": {
+    "status": "PASS",
+    "limit_seconds": "271/30",
+    "over": [],
+    "unknown": []
+  },
+  "loudness": null,
+  "suspect_windows": [],
+  "warnings": [
+    "核实每个源 ID 对应的母素材版本和剪辑意图。"
+  ],
+  "sha256": "3aa1bb973ab2cf4aded1cb657daf5d96985d11a8a87f954b6e8aa2fc99310920",
+  "release": {
+    "status": "REVIEW",
+    "export": "film_review.mp4",
+    "failed": [],
+    "pending": [
+      "boundaries",
+      "cuts",
+      "extras",
+      "identity",
+      "independent_review",
+      "layout",
+      "middle_detail",
+      "opening",
+      "outcome",
+      "physics",
+      "playback",
+      "repair",
+      "sound",
+      "story",
+      "sync",
+      "text"
+    ],
+    "scope": "declared evidence only, not media verification"
+  },
+  "handoff": {
+    "guide": "剪映导入说明.md",
+    "order": "剪映分段顺序.csv",
+    "manifest": "handoff.json",
+    "draft": "NOT_CREATED"
+  },
+  "mix": {
+    "audio": false,
+    "warnings": []
+  },
+  "file": "film_review.mp4"
+}

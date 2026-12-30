@@ -1,0 +1,78 @@
+{
+  "export": null,
+  "sha256": null,
+  "checks": {
+    "decode": {
+      "status": "NOT_CHECKED",
+      "evidence": ""
+    },
+    "duration": {
+      "status": "NOT_CHECKED",
+      "evidence": ""
+    },
+    "format": {
+      "status": "NOT_CHECKED",
+      "evidence": ""
+    },
+    "playback": {
+      "status": "NOT_CHECKED",
+      "evidence": ""
+    },
+    "story": {
+      "status": "NOT_CHECKED",
+      "evidence": ""
+    },
+    "cuts": {
+      "status": "NOT_CHECKED",
+      "evidence": ""
+    },
+    "identity": {
+      "status": "NOT_CHECKED",
+      "evidence": ""
+    },
+    "sound": {
+      "status": "NOT_CHECKED",
+      "evidence": ""
+    },
+    "sync": {
+      "status": "NOT_CHECKED",
+      "evidence": ""
+    },
+    "loudness": {
+      "status": "NOT_CHECKED",
+      "evidence": ""
+    },
+    "text": {
+      "status": "NOT_CHECKED",
+      "evidence": ""
+    },
+    "repair": {
+      "status": "NOT_CHECKED",
+      "evidence": ""
+    },
+    "extras": {
+      "status": "NOT_CHECKED",
+      "evidence": ""
+    },
+    "opening": {
+      "status": "NOT_CHECKED",
+      "evidence": ""
+    },
+    "outcome": {
+      "status": "NOT_CHECKED",
+      "evidence": ""
+    },
+    "physics": {
+      "status": "NOT_CHECKED",
+      "evidence": ""
+    },
+    "layout": {
+      "status": "NOT_CHECKED",
+      "evidence": ""
+    },
+    "boundaries": {
+      "status": "NOT_CHECKED",
+      "evidence": ""
+    }
+  }
+}

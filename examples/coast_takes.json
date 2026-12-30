@@ -1,0 +1,14 @@
+{
+  "fps": 30, "target_frames": 270,
+  "sources": {"A01":{"fps":30,"frames":114}, "A02":{"fps":30,"frames":114}, "A03":{"fps":30,"frames":114}},
+  "slots": [
+    {"id":"S01","purpose":"建立海岸环境","frames":90,"needs":["开场"],
+     "takes":[{"source":"A01","in":0,"out":90,"status":"FAIL","evidence":"起始有黑场"},
+              {"source":"A01","in":10,"out":100,"status":"PASS","evidence":"演示标注，保留主体进入段","marks":{"开场":[10,40]}}]},
+    {"id":"S02","purpose":"中段近看环境细节","frames":90,"needs":["细节"],
+     "takes":[{"source":"A02","in":5,"out":95,"status":"PASS","evidence":"演示标注，观察后段细节","marks":{"细节":[75,99]}},
+              {"source":"A02","in":14,"out":104,"status":"PASS","evidence":"演示标注，包含完整细节","marks":{"细节":[75,99]}}]},
+    {"id":"S03","purpose":"远景落幅","frames":90,"needs":["停留"],
+     "takes":[{"source":"A03","in":10,"out":100,"status":"PASS","evidence":"演示标注，留出最后一秒","marks":{"停留":[70,100]}}]}
+  ]
+}

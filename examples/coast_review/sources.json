@@ -1,0 +1,128 @@
+{
+  "A01": {
+    "file": "01.mp4",
+    "sha256": "dfc7c37330a0f016ef42cf0b64d53070f798d447162dc490a0ceca016b25ad34",
+    "fps": "30",
+    "frames": 114,
+    "probe": {
+      "format": {
+        "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+        "start_time": "0.000000",
+        "duration": "3.800000",
+        "size": "1222057"
+      },
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "h264",
+          "profile": "High",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720,
+          "pix_fmt": "yuv420p",
+          "color_range": "tv",
+          "color_space": "bt709",
+          "field_order": "progressive",
+          "r_frame_rate": "30/1",
+          "avg_frame_rate": "30/1",
+          "time_base": "1/15360",
+          "start_pts": 0,
+          "start_time": "0.000000",
+          "duration_ts": 58368,
+          "duration": "3.800000",
+          "nb_frames": "114",
+          "disposition": {
+            "attached_pic": 0
+          },
+          "tags": {
+            "language": "und"
+          }
+        }
+      ]
+    }
+  },
+  "A02": {
+    "file": "02.mp4",
+    "sha256": "67ae48898ee81544cd38779cf86d8e90155fa6185cd7943289b8cf50052acb4e",
+    "fps": "30",
+    "frames": 114,
+    "probe": {
+      "format": {
+        "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+        "start_time": "0.000000",
+        "duration": "3.800000",
+        "size": "1222007"
+      },
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "h264",
+          "profile": "High",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720,
+          "pix_fmt": "yuv420p",
+          "color_range": "tv",
+          "color_space": "bt709",
+          "field_order": "progressive",
+          "r_frame_rate": "30/1",
+          "avg_frame_rate": "30/1",
+          "time_base": "1/15360",
+          "start_pts": 0,
+          "start_time": "0.000000",
+          "duration_ts": 58368,
+          "duration": "3.800000",
+          "nb_frames": "114",
+          "disposition": {
+            "attached_pic": 0
+          },
+          "tags": {
+            "language": "und"
+          }
+        }
+      ]
+    }
+  },
+  "A03": {
+    "file": "03.mp4",
+    "sha256": "525b130d8d964cbe30a5a46a63c56ef8b71ae33b029801aca87bac06f5cb9339",
+    "fps": "30",
+    "frames": 114,
+    "probe": {
+      "format": {
+        "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+        "start_time": "0.000000",
+        "duration": "3.800000",
+        "size": "1200023"
+      },
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "h264",
+          "profile": "High",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720,
+          "pix_fmt": "yuv420p",
+          "color_range": "tv",
+          "color_space": "bt709",
+          "field_order": "progressive",
+          "r_frame_rate": "30/1",
+          "avg_frame_rate": "30/1",
+          "time_base": "1/15360",
+          "start_pts": 0,
+          "start_time": "0.000000",
+          "duration_ts": 58368,
+          "duration": "3.800000",
+          "nb_frames": "114",
+          "disposition": {
+            "attached_pic": 0
+          },
+          "tags": {
+            "language": "und"
+          }
+        }
+      ]
+    }
+  }
+}
