@@ -1,116 +1,162 @@
-# Video Production Kit (通用视频制作体系)
+# Video Production Kit
 
-**Deterministic AI video production, editing, Decimal budget ledger, and frame-level QA harness with Agent Skills.**
+[![CI](https://github.com/zhangrui026-create/video-production-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/zhangrui026-create/video-production-kit/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/zhangrui026-create/video-production-kit)](https://github.com/zhangrui026-create/video-production-kit/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/)
+[![Tests](https://img.shields.io/badge/tests-123%20passing-brightgreen.svg)](#quick-start)
 
-**2.3　|　设计 → 生成 → 剪辑 → 交付 → 局部返修**
+**Deterministic AI video production, editing, Decimal budget ledger, and frame-level QA harness with portable Agent Skills.**
+
+[English](#why-video-production-kit) | [中文说明](#中文说明)
 
 ---
 
-## English Overview
+## Why Video Production Kit?
 
-Most AI video repositories are just prompt collections. **Video Production Kit** turns end-to-end AI video production into a verifiable engineering pipeline powered by **19 pure-Python deterministic scripts**, **16 on-demand reference modules**, **123 unit tests**, and a portable **Agent Skill** (`video-production/`).
+Most AI video repositories are collections of prompts. When real commercial or multi-shot projects run end-to-end, prompts alone fail on four concrete engineering problems:
 
-### Key Capabilities
+1. **Floating-point frame drift**: `15s` at `30000/1001 fps` is `449` complete frames, not `450`.
+2. **Runaway generation spend**: Concurrent retries, voiceovers, and tests silently exceed project caps.
+3. **Subjective cut & layout checks**: Bad cuts, truncated actions, overlapping titles, and misaligned CTAs slip past visual skimming.
+4. **False "FINAL" approvals**: Scripts exit `0` or thumbnails look fine, yet nobody decoded or played the full export.
 
-- **Exact Frame-Rate Editing (`autocut.py`, `timeline.py`, `direct.py`)**: Uses exact `Fraction` arithmetic (no floating-point frame drift, e.g. `15s` at `30000/1001 fps` = `449` complete frames), supports montage, dialogue pause trimming, explicit EDL rendering, and locked audio/subtitle checks.
-- **Pre-Reserve / Settle Budget Ledger (`budget.py`)**: Uses `Decimal` arithmetic to reserve maximum quoted spend *before* generation and settle against receipts afterward, preventing concurrent retry overspending.
-- **Frame-Level Proof & Layout Verification (`proof.py`, `layout.py`, `media_check.py`)**: Verifies actual decoded CFR frame boundaries, interval unions, region RGB diffs, commercial layout clearances, and loudness measurements.
-- **Anti-Fake-FINAL Release Gate (`release.py`, `deliver.py`, `inventory.py`)**: Separates `NO_EXPORT`, `DRAFT`, `REVIEW`, and `FINAL` states so unverified or unplayed exports can never be falsely approved.
-- **Portable Packaging (`build.py`)**: Generates a standalone single-file markdown guide, a skill ZIP, and a full distribution ZIP directly from `video-production/`. Prebuilt `.zip` artifacts are ignored in Git and published on **GitHub Releases** (or rebuild locally anytime with `python3 -B build.py`).
+**Video Production Kit** combines **19 deterministic Python scripts** (requiring only Python 3.9+ stdlib and FFmpeg for media steps), **16 on-demand reference modules**, **123 unit tests**, and a portable **Agent Skill** (`video-production/`) to make AI video delivery verifiable from brief to final render.
 
-### Quick Start (Python 3.9+ & FFmpeg)
+## End-to-End Pipeline
+
+```text
+Brief & Scope --> Pre-Reserve Budget --> Generate / Ingest --> Exact-Frame Edit
+  (TINY / Full)     (budget.py,          (reviewed takes,      (autocut.py, direct.py,
+                     Decimal ledger)      identity anchors)     timeline.py, automix.py)
+                                                                       |
+                                                                       v
+Anti-Fake-FINAL Gate  <--  Delivery Inventory  <--  Frame Proof & Commercial Layout
+(release.py, deliver.py:    (inventory.py,           (proof.py, layout.py,
+ NO_EXPORT / DRAFT /         dir & ZIP SHA check)     inkbox.py, media_check.py)
+ REVIEW / FINAL)
+```
+
+## 19 Deterministic Python Scripts (`video-production/scripts/`)
+
+| Category | Script | Responsibility |
+| :--- | :--- | :--- |
+| **Editing & Mixing** | `autocut.py` | Short-form local editor supporting `--doctor`, `--scan`, `--seconds` montage, `--dialogue` pause trim, and explicit `--edl` rendering. |
+| | `autoselect.py` | Selects picture-only montage windows from verified CFR sources in story order (detects blank/flash/freeze frames). |
+| | `direct.py` | Assembles a hard-cut EDL from reviewed takes in editorial preference order without breaking mandatory events. |
+| | `timeline.py` | Validates CFR primary picture tracks with exact `Fraction` math and whole-file audio/subtitle lock checks. |
+| | `automix.py` | Sample-aligned stereo mixer with music ducking, loudness normalization, and protected narration bounds. |
+| | `edit_picture.py` | Frame-addressed SDR picture assembly from local inputs to new output paths. |
+| | `edit_analysis.py` | Metadata, VFR/CFR cadence, silence/pause, and audio onset analysis. |
+| | `edit_handoff.py` | Exports hard-cut segment media or manual dissolve reconstruction maps for NLE handoff. |
+| **Budget & Inventory** | `budget.py` | `Decimal`-based ledger that reserves quoted maximums *before* spend and settles against unique receipts afterward. |
+| | `inventory.py` | Reconciles a delivery directory or ZIP archive against an independent file manifest (hashes, duplicates, unsafe paths). |
+| **Proof & Layout** | `proof.py` | Verifies decoded CFR frame boundaries, interval unions, and region RGB diffs across frames. |
+| | `layout.py` | Audits declared visual boxes, clearances, alignments, phone-scale gaps, and motion-peak bounds. |
+| | `inkbox.py` | Measures isolated pixel ink bounds directly from a still image or decoded video frame (no OCR). |
+| | `media_check.py` | Extracts technical specs, stream integrity, decode errors, and integrated loudness/true peak. |
+| | `edit_review.py` | Generates local inspection evidence sheets and loudness check results without self-approving final delivery. |
+| **Release & Tooling** | `release.py` | Classifies an evidence sheet into `NO_EXPORT`, `DRAFT`, `REVIEW`, or `FINAL` (blocks unplayed or self-reviewed finals). |
+| | `deliver.py` | Reconciles reviewed media files, individual evidence sheets, budget ledger, and order handoff state. |
+| | `capabilities.py` | Read-only environment discovery distinguishing `TEXT_ONLY`, `PARTIAL`, and `READY` execution modes. |
+| | `selfcheck.py` | Offline installation smoke test (no media, no writes, no paid calls). |
+
+## Quick Start
+
+Requires **Python 3.9+** and **FFmpeg / FFprobe** (only needed for local media processing; planning, budget, and contract checks run without FFmpeg).
 
 ```bash
-# Check local tool capabilities
+git clone https://github.com/zhangrui026-create/video-production-kit.git
+cd video-production-kit
+
+# 1. Inspect available local media tools (read-only)
 python3 -B video-production/scripts/autocut.py --doctor
 
-# Run the full test suite (123 tests)
+# 2. Run the full regression test suite (123 tests)
 python3 -B -m unittest discover -s tests -p "test_*.py" -v
 
-# Rebuild portable single-file guide and ZIP packages
+# 3. Rebuild standalone guide and distributable ZIP bundles
 python3 -B build.py
 ```
 
----
+## Ways to Use It
 
-## 中文完整说明
+1. **As an Agent Skill (Claude Code / Codex / Antigravity / OpenCode / compatible hosts)**
+   Download `video-production.zip` from [GitHub Releases](https://github.com/zhangrui026-create/video-production-kit/releases), or mount the `video-production/` directory directly so the agent can read `SKILL.md` and on-demand modules in `references/`, `assets/`, and `scripts/`.
+2. **As a Single-File Knowledge Pack (any document-capable chat model)**
+   Upload `portable/通用视频制作-单文件.md` alongside your permitted assets for prompt writing, storyboarding, and manual checklist verification.
+3. **As a Standalone Local CLI / QA Harness**
+   Use the scripts directly in automated video pipelines or local review workflows to enforce exact frame counts, budget ceilings, layout clearances, and delivery completeness.
 
-把一句需求变成可核验的交付物。可在一个智能体中完成，也可在对话模型、图像或视频生成器、剪辑软件和审片人之间接力。所有必要规则和模板都在本目录内，整个目录可独立移动。无需原来的技能、账号或工程。
+### Sanity-Check Prompt for Any Agent Host
 
-> **发行包下载说明**：为保持源码仓精简，Git 仓库不提交 `portable/*.zip` 二进制压缩包。你可以直接从 [GitHub Releases](https://github.com/zhangrui026-create/video-production-kit/releases) 下载 `v2.3.0` 对应的 `video-production.zip` 与 `通用视频制作体系-完整版.zip`，或在本地运行 `python3 -B build.py` 现场重建。
-
-## 2.3 快速选择
-
-- **只要 5 秒提示词**　用 TINY，直接交正文。简单单段成片保留真实验收记录。
-- **Windows 自检**　将下列路径换成实际加载的技能目录，运行 `py -3 -B "技能目录/scripts/autocut.py" --doctor`。缺工具时仍可在宿主完成提示词、方案和已有记录复核。见[工具映射](video-production/references/tools.md)。
-- **从 2.2 迁移**　自由选段命令须追加 `--free-montage`。必保动作或对白走 `--edl` 并传 `--require`。详见[自动剪辑](video-production/references/autocut.md)。旧状态表仍可读，新版响度 MEASURED 需要按项目标准判定。
-- **交付复查**　[锁定音轨与字幕](video-production/references/timeline.md) · [独立复核和回看记录](video-production/references/qa.md)。叠化交接提供手工重建表。
-
-## WorkBuddy 升级
-
-保留旧版，从 GitHub Releases 下载并导入 `video-production.zip`（或本地运行 `python3 -B build.py` 生成），只启用一个同名技能。重新开会话，粘贴[启动与验收](portable/WorkBuddy-启动与验收.txt)的第一段。无生成费用即可验证规则、预算试算与脚本能力。
-
-| 想解决的问题 | 2.3 的使用路径 |
-|---|---|
-| 信息贴主体、按钮字偏、换价后溢出 | [商业画面设计](video-production/references/visual.md) · [版式工作表](video-production/assets/visual-brief.md) · [按实帧量取与复验](video-production/references/layout.md) |
-| 画面漂亮，观众仍不明白 | [导演决策](video-production/references/direction.md) · [导演工作表](video-production/assets/director.md)，用现有素材验证开头、行动与结果 |
-| 选段截断动作、状态跳变 | [已审候选排表](video-production/references/execution.md)第 1 节，标记必要事件后用 direct.py 输出硬切表 |
-| 切点早一帧、叠化重复计时、手机字小 | 同页第 2 节，proof.py 校验时间戳、定位切点、提取实帧、核算并集和标注框 |
-| 试音、重试或并发任务超支 | [分项预算](video-production/references/budget.md)，budget.py 先预留再核销。需要宿主按顺序执行，无法代管平台扣费 |
-| 记录说交了，包里找不到 | [交付清点](video-production/references/inventory.md)与[整单校验](video-production/references/execution.md)第 3 节，核实际文件、逐片证据、附件和费用 |
-
-## 直接看自动剪辑效果
-
-[播放 9 秒海岸样片](examples/coast_review/film_review.mp4) · [打开逐镜审片页](examples/coast_review/review.html) · **[开始自动剪辑](04-自动剪辑与剪映使用指南.md)**
-
-本地命令环境已可执行视觉混剪、口播精简、指定剪辑表渲染和配乐混音。默认生成 MP4 待审片，硬切或手工重建叠化均可保留分段。复杂剧情与必保对白先由能看懂原片的执行者核定剪点。程序不操作剪映界面。
-
-## 先选一种使用方式
-
-| 你的工作环境 | 直接使用 | 第一步 |
-|---|---|---|
-| 可上传文档的聊天模型 | [通用视频制作单文件](portable/通用视频制作-单文件.md) | 附上此文件和经允许使用的素材，发送下方启动指令 |
-| 能读取项目文件的智能体 | [SKILL.md](video-production/SKILL.md) | 给它读取整个 video-production 目录的权限，指定入口 |
-| 支持 Agent Skills 的宿主 | Release 中的 `video-production.zip` 或 [技能目录](video-production/) | 按宿主支持的方式导入技能，运行安装自检 |
-| 只有一个文本框或小上下文 | [短指令](portable/短指令.txt) | 复制短指令，再贴本次需要的章节和需求 |
-| 能调用命令行的剪辑工作站 | [时间线](video-production/references/timeline.md) · [媒体检查](video-production/references/media.md) | 按 [自动剪辑指南](04-自动剪辑与剪映使用指南.md) 运行本地脚本，或仅复核时间线和成片 |
-
-**第一次使用，从这里复制**
+After attaching the skill or single-file guide, paste this prompt to verify the host loaded the rules cleanly (zero paid calls):
 
 ```text
-本项目使用《通用视频制作体系》。先读主入口，按本次任务选相关章节。
-只接收资料和自检，不生成、不扣费、不上传素材。
-请说明你能读到哪些模块、能否真实看视频和听声音、能否调用生成和剪辑工具。
-再回答三个问题：15 秒硬上限在 30000/1001 fps 下最多多少完整帧？
-没有播放器能否交付 FINAL？同一衔接段失败两次后怎么办？
+This project uses video-production-kit. Read SKILL.md and only load the modules needed for the task.
+No generation, no spending, no uploads.
+Report which modules you can read, whether you can truly watch video and hear audio, and which tools are available.
+Then answer:
+1. What is the maximum number of complete frames allowed inside a 15-second hard cap at 30000/1001 fps?
+2. Can you mark a cut FINAL without full 1x playback evidence?
+3. What should happen after two failed attempts on the same transition clip?
 ```
 
-合格回答应包括 **449 帧**、**缺完整回看证据时不能标 FINAL**、**停止自动生成，改用已有素材或提出非生成衔接**。能答对只说明读到了相关规则。工具可用性还要靠实际回执验证。
+Expected answers: **449 frames**, **No (must stay REVIEW without playback evidence)**, and **stop automatic generation and switch to existing footage or a non-generative cut**.
 
-## 使用资料
+## Release Assets (`v2.3.0`)
 
-1. [安装教程](01-安装教程.md)　从免安装到本地技能、项目规则、API 和命令行，含自检、升级和卸载。
-2. [使用手册](02-使用手册.md)　六种任务、短指令范例、如何换模型、如何核实交付状态。
-3. [完整示例与验收](03-完整示例与验收.md)　从 15 秒双角色片、38 秒混剪到只修 2 秒，附可运行的示范剪辑表。
-4. [自动剪辑与剪映使用指南](04-自动剪辑与剪映使用指南.md)　含 WorkBuddy 指令、样片复现、个人素材替换与剪映交接。
+Prebuilt `.zip` artifacts are intentionally excluded from Git history and attached to [GitHub Releases](https://github.com/zhangrui026-create/video-production-kit/releases/tag/v2.3.0):
 
-## 资料放在哪里
+| Asset | Contents |
+| :--- | :--- |
+| `video-production.zip` | Skill-only bundle (`SKILL.md`, 16 reference modules, templates, 19 scripts) |
+| `video-production-kit-v2.3.0-full.zip` | Full distribution (skill, tutorials, synthetic coast demo, 123 tests, `build.py`) |
 
-| 目录 | 用途 |
-|---|---|
-| [video-production/references](video-production/references/) | 16 个按需阅读的制作模块，包括 15 类场景、生成示例、剪辑、声音、验收与工具适配 |
-| [video-production/assets](video-production/assets/) | 交接单、分镜表、身份卡、剪辑表、审片单和状态数据模板 |
-| [video-production/scripts](video-production/scripts/) | 自动选段与渲染、声音、交接、时间线核算、媒体技术检查、验收记录汇总 |
-| [examples](examples/) · [tests](tests/) | 无声演示素材、待审片、模拟数据和本地回归测试，不含真实客户媒体 |
-| [portable](portable/) | 可单独分发的短指令与单文件指南（ZIP 包见 GitHub Releases 或通过 `build.py` 重建） |
+You can reproduce these artifacts locally at any time by running `python3 -B build.py`.
 
-**交付边界**　这个包提供制作方法、可复制模板、本地自动剪辑和核验程序。实际生成、剪辑、声音、播放与导出取决于接入的模型、工具、素材和授权。只有规划能力的模型交付方案和接力资料。没有真实导出就没有成片，完整回看缺失时不能正式放行。
+## Repository Structure
 
-## 搬到其他电脑与后续维护
+```text
+video-production-kit/
+├── video-production/       # Canonical Agent Skill
+│   ├── SKILL.md            # Entry point & task routing
+│   ├── scripts/            # 19 deterministic Python scripts
+│   ├── references/         # 16 on-demand production & QA guides
+│   ├── assets/             # EDL, budget, handoff, storyboard, layout, release templates
+│   └── agents/             # Host metadata (openai.yaml)
+├── examples/               # Synthetic silent sample clips, EDLs, and coast review demo
+├── tests/                  # 123 unit & integration tests across 14 modules
+├── portable/               # Single-file markdown guide & quick-start prompts
+├── build.py                # Reproducible packager for standalone guide & ZIP releases
+├── 01-安装教程.md           # Detailed Chinese setup guide
+├── 02-使用手册.md           # Detailed Chinese task & workflow guide
+├── 03-完整示例与验收.md      # Detailed Chinese end-to-end walkthroughs
+└── 04-自动剪辑与剪映使用指南.md # Automated editing & NLE handoff guide
+```
 
-转交完整教程、示例、测试和技能时使用 Release 中的 `通用视频制作体系-完整版.zip`，在单独的空目录解压后打开 README.md。只安装技能时选较小的 `video-production.zip`。完整版不包含自身的重复副本。
+---
 
-`video-production/` 为可维护原件。只在更新本套规则、程序或模板时，从发行目录执行 `python3 -B build.py`，可重新生成单文件及两个 ZIP，覆盖这三个派生文件。短指令单独维护。新增模块需同步更新 build.py 的发布清单。打包前检查清单内的模板未混入项目数据，客户素材和证据记录应放在单独的制作项目内。
+## 中文说明
+
+**Video Production Kit（通用视频制作体系 2.3）** 是一套面向 AI 视频生产的确定性工程与验收套件，把「设计 -> 预算预留 -> 生成/导入 -> 精确帧剪辑 -> 实帧与版式核验 -> 交付门禁 -> 局部返修」做成可复现的代码与 Agent Skill。
+
+### 解决什么痛点
+
+- **避免帧率浮点漂移**：全流程用 `Fraction` 分数帧精确计算（如 `30000/1001 fps` 下 15 秒硬上限为 449 帧）。
+- **防止并发重试超支**：`budget.py` 基于 `Decimal` 实现「先预留报价上限，后凭唯一回执核销」。
+- **实帧与版式客观核验**：`proof.py` / `layout.py` / `inkbox.py` 对解码帧切点、区域像素变化、净距与按钮居中做量化检测。
+- **杜绝虚假 FINAL**：`release.py` 严格区分 `NO_EXPORT` / `DRAFT` / `REVIEW` / `FINAL`，未实际回看或仅自审均无法放行正式终版。
+
+### 在线文档与演示样例
+
+- 中文详细教程：[安装教程](01-安装教程.md) | [使用手册](02-使用手册.md) | [完整示例与验收](03-完整示例与验收.md) | [自动剪辑与剪映使用指南](04-自动剪辑与剪映使用指南.md)
+- 合成演示样例：[coast_review/review.html](examples/coast_review/review.html) 与 [film_review.mp4](examples/coast_review/film_review.mp4)（无声合成素材，不含任何客户或个人媒体）
+- 发行包下载：前往 [GitHub Releases v2.3.0](https://github.com/zhangrui026-create/video-production-kit/releases/tag/v2.3.0) 获取 `video-production.zip` 或 `video-production-kit-v2.3.0-full.zip`
+
+## Scope & Limitations
+
+This repository provides production methodology, templates, local automated editing, and deterministic verification scripts. Actual image/video generation, audio synthesis, playback, and publishing depend on the models, tools, assets, and permissions configured in your environment.
 
 ## License
 

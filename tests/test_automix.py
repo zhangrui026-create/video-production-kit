@@ -112,8 +112,10 @@ class AutoMixTests(unittest.TestCase):
         # The same music bed should recover in level after speech stops.
         def amplitude(start):
             pcm = samples(self.dest, start)
-            return sum(x * math.sin(math.tau * 1000 * i / 48000) for i, x in enumerate(pcm))
-        self.assertLess(abs(amplitude(.6)), abs(amplitude(2)) * .75)
+            sin_sum = sum(x * math.sin(math.tau * 1000 * i / 48000) for i, x in enumerate(pcm))
+            cos_sum = sum(x * math.cos(math.tau * 1000 * i / 48000) for i, x in enumerate(pcm))
+            return math.hypot(sin_sum, cos_sum)
+        self.assertLess(amplitude(.6), amplitude(2) * .75)
 
     def test_all_layers_and_aac_padding(self):
         self.add_source("A", 0)
@@ -123,8 +125,10 @@ class AutoMixTests(unittest.TestCase):
         self.assertEqual(out["samples"], 48000)
         pcm = samples(self.dest, .4)
         for hz in (440, 800, 1000):
-            spectrum = sum(x * math.sin(math.tau * hz * i / 48000) for i, x in enumerate(pcm))
-            self.assertGreater(abs(spectrum), 2)
+            sin_sum = sum(x * math.sin(math.tau * hz * i / 48000) for i, x in enumerate(pcm))
+            cos_sum = sum(x * math.cos(math.tau * hz * i / 48000) for i, x in enumerate(pcm))
+            magnitude = math.hypot(sin_sum, cos_sum)
+            self.assertGreater(magnitude, 2)
 
     def test_reject_ambiguous_audio_and_invalid_options(self):
         seq = track(("A", 0, 30, 1, 0))
