@@ -200,14 +200,16 @@ def render(track: Track, paths: dict, infos: dict, dest: Path, *, music=None, mu
         if voice is not None:
             voice_in, samples = _external(voice, "voice", folder, total)
             inputs.extend(voice_in)
-            graph.append(f"[{len(audio)}:a:0]atrim=end_sample={samples},{_fit(total)}[voice]")
+            graph.append(f"[{len(audio)}:a:0]aformat=sample_fmts=flt:channel_layouts=stereo,"
+                         f"atrim=end_sample={samples},{_fit(total)}[voice]")
             source = _mix(graph, "[voice]", source, duck, "spoken")
         if music is not None:
             music_in, _ = _external(music, "music", folder, total)
             inputs.extend(music_in)
             i = len(audio) + int(voice is not None)
             fade = min(total // 4, RATE // 2)
-            graph.append(f"[{i}:a:0]atrim=end_sample={total},volume={music_db}dB,"
+            graph.append(f"[{i}:a:0]aformat=sample_fmts=flt:channel_layouts=stereo,"
+                         f"atrim=end_sample={total},asetpts=N/SR/TB,volume={music_db}dB,"
                          f"afade=t=in:ns={min(fade, 4800)},afade=t=out:ss={total-fade}:ns={fade}[bed]")
             source = _mix(graph, source, "[bed]", duck, "mix")
         script = folder / "mix.txt"

@@ -124,11 +124,15 @@ class AutoMixTests(unittest.TestCase):
         out = self.render(track(("A", 0, 30, 1, 0)), voice=voice, music=music)
         self.assertEqual(out["samples"], 48000)
         pcm = samples(self.dest, .4)
+        mags = {
+            hz: math.hypot(
+                sum(x * math.sin(math.tau * hz * i / 48000) for i, x in enumerate(pcm)),
+                sum(x * math.cos(math.tau * hz * i / 48000) for i, x in enumerate(pcm)),
+            )
+            for hz in (440, 800, 1000)
+        }
         for hz in (440, 800, 1000):
-            sin_sum = sum(x * math.sin(math.tau * hz * i / 48000) for i, x in enumerate(pcm))
-            cos_sum = sum(x * math.cos(math.tau * hz * i / 48000) for i, x in enumerate(pcm))
-            magnitude = math.hypot(sin_sum, cos_sum)
-            self.assertGreater(magnitude, 2)
+            self.assertGreater(mags[hz], 2, f"hz={hz} weak: {mags}")
 
     def test_reject_ambiguous_audio_and_invalid_options(self):
         seq = track(("A", 0, 30, 1, 0))
