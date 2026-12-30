@@ -23,6 +23,16 @@ Most AI video repositories are collections of prompts. When real commercial or m
 
 **Video Production Kit** combines **19 deterministic Python scripts** (requiring only Python 3.9+ stdlib and FFmpeg for media steps), **16 on-demand reference modules**, **123 unit tests**, and a portable **Agent Skill** (`video-production/`) to make AI video delivery verifiable from brief to final render.
 
+## Showcase Demo: Rui & Rio 38s Multi-Shot Edit (v6)
+
+[![Rui & Rio 38s Showcase Storyboard](examples/showcase-rui-rio/preview-storyboard.jpg)](examples/showcase-rui-rio/README.md)
+
+A real 38-second multi-shot edit (`1280x720`, `24 fps`, `912` frames, H.264 + AAC 48kHz stereo) finalized at **v6** after six rounds of targeted local repair: two 15s primary clips bridged by a 4s optical-flow slow-motion handoff, two 5s continuity bridge clips (close-up note + weapon consistency re-shoot), and a custom soundtrack with a 1s fade-out.
+
+- **Full Breakdown & Technical Report**: [examples/showcase-rui-rio/README.md](examples/showcase-rui-rio/README.md)
+- **Watch / Download Final MP4 (16.4 MB)**: [showcase-rui-rio-v6.mp4](https://github.com/zhangrui026-create/video-production-kit/releases/download/v2.3.0/showcase-rui-rio-v6.mp4)
+- **Download Project Bundle (~28 MB)**: [showcase-rui-rio-project.zip](https://github.com/zhangrui026-create/video-production-kit/releases/download/v2.3.0/showcase-rui-rio-project.zip)
+
 ## End-to-End Pipeline
 
 ```text
@@ -111,7 +121,9 @@ Prebuilt `.zip` artifacts are intentionally excluded from Git history and attach
 | Asset | Contents |
 | :--- | :--- |
 | `video-production.zip` | Skill-only bundle (`SKILL.md`, 16 reference modules, templates, 19 scripts) |
-| `video-production-kit-v2.3.0-full.zip` | Full distribution (skill, tutorials, synthetic coast demo, 123 tests, `build.py`) |
+| `video-production-kit-v2.3.0-full.zip` | Full distribution (skill, tutorials, showcase metadata, 123 tests, `build.py`) |
+| `showcase-rui-rio-v6.mp4` | Final 38s multi-shot showcase export (`1280x720`, `24 fps`, H.264 + AAC 48kHz) |
+| `showcase-rui-rio-project.zip` | Showcase bundle (final MP4, sanitized Concat project, 4s slow-mo handoff, soundtrack WAV, report) |
 
 You can reproduce these artifacts locally at any time by running `python3 -B build.py`.
 
@@ -125,7 +137,9 @@ video-production-kit/
 │   ├── references/         # 16 on-demand production & QA guides
 │   ├── assets/             # EDL, budget, handoff, storyboard, layout, release templates
 │   └── agents/             # Host metadata (openai.yaml)
-├── examples/               # Synthetic silent sample clips, EDLs, and coast review demo
+├── examples/
+│   ├── showcase-rui-rio/   # Featured 38s multi-shot showcase (storyboard, report, sanitized project)
+│   └── coast*, *.json      # Minimal synthetic fixtures used by automated regression tests
 ├── tests/                  # 123 unit & integration tests across 14 modules
 ├── portable/               # Single-file markdown guide & quick-start prompts
 ├── build.py                # Reproducible packager for standalone guide & ZIP releases
@@ -150,9 +164,9 @@ video-production-kit/
 
 ### 在线文档与演示样例
 
+- **实战演示样例（Rui & Rio 38s 双片合剪 v6）**：[examples/showcase-rui-rio/README.md](examples/showcase-rui-rio/README.md)（含高清 3x2 分镜图、脱敏工程与 `media_check.py` 实测报告；成片与工程包见 Release 下载）
 - 中文详细教程：[安装教程](01-安装教程.md) | [使用手册](02-使用手册.md) | [完整示例与验收](03-完整示例与验收.md) | [自动剪辑与剪映使用指南](04-自动剪辑与剪映使用指南.md)
-- 合成演示样例：[coast_review/review.html](examples/coast_review/review.html) 与 [film_review.mp4](examples/coast_review/film_review.mp4)（无声合成素材，不含任何客户或个人媒体）
-- 发行包下载：前往 [GitHub Releases v2.3.0](https://github.com/zhangrui026-create/video-production-kit/releases/tag/v2.3.0) 获取 `video-production.zip` 或 `video-production-kit-v2.3.0-full.zip`
+- 发行包与媒体下载：前往 [GitHub Releases v2.3.0](https://github.com/zhangrui026-create/video-production-kit/releases/tag/v2.3.0) 获取 `video-production.zip`、`video-production-kit-v2.3.0-full.zip`、`showcase-rui-rio-v6.mp4` 与 `showcase-rui-rio-project.zip`
 
 ## Scope & Limitations
 

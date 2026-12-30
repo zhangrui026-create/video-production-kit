@@ -1,0 +1,32 @@
+{"concat-project":1,
+"mint":{"0":25},
+"view":{"showing":"tl1","tabs":["tl1"]},
+"media":{
+  "m6":{"path":"./media/rui-rio-rainy-crossing-15s-final.mp4","name":"rui-rio-rainy-crossing-15s-final.mp4","length":10584000000,"rate":{"num":24,"den":1},"size":{"width":1280,"height":720},"has_sound":true,"streams":[{"index":1,"channels":2,"sample_rate":48000,"codec":"aac","language":"und"}],"video_codec":"h264","audio_codec":"aac"},
+  "m7":{"path":"./media/cyber-city-duo-shooting-15s-final.mp4","name":"cyber-city-duo-shooting-15s-final.mp4","length":10584000000,"rate":{"num":24,"den":1},"size":{"width":1280,"height":720},"has_sound":true,"streams":[{"index":1,"channels":2,"sample_rate":48000,"codec":"aac","language":"und"}],"video_codec":"h264","audio_codec":"aac"},
+  "m8":{"path":"./media/bridge1-rio-note-closeup-5s-final.mp4","name":"bridge1-rio-note-closeup-5s-final.mp4","length":3528000000,"rate":{"num":24,"den":1},"size":{"width":1280,"height":720},"has_sound":true,"streams":[{"index":1,"channels":2,"sample_rate":48000,"codec":"aac","language":"und"}],"video_codec":"h264","audio_codec":"aac"},
+  "m9":{"path":"./media/bridge-02-converge-5s-final.mp4","name":"bridge-02-converge-5s-final.mp4","length":3528000000,"rate":{"num":24,"den":1},"size":{"width":1280,"height":720},"has_sound":true,"streams":[{"index":1,"channels":2,"sample_rate":48000,"codec":"aac","language":"und"}],"video_codec":"h264","audio_codec":"aac"},
+  "m17":{"path":"./media/neon-encounter.wav","name":"neon-encounter.wav","kind":"audio","length":28252224000,"has_sound":true,"streams":[{"index":0,"channels":2,"sample_rate":48000,"codec":"pcm_s16le"}],"audio_codec":"pcm_s16le"},
+  "m22":{"path":"./media/bridge2-converge-pistol-v2-5s-final.mp4","name":"bridge2-converge-pistol-v2-5s-final.mp4","length":3528000000,"rate":{"num":24,"den":1},"size":{"width":1280,"height":720},"has_sound":true,"streams":[{"index":1,"channels":2,"sample_rate":48000,"codec":"aac","language":"und"}],"video_codec":"h264","audio_codec":"aac"},
+  "m24":{"path":"./media/handoff-slowmo-interp-4s.mp4","name":"handoff-slowmo-interp-4s.mp4","length":2822400000,"rate":{"num":24,"den":1},"size":{"width":1280,"height":720},"video_codec":"h264"}
+},
+"sequences":{
+  "tl1":{"name":"Timeline 1","frame":{"width":1280,"height":720,"rate":{"num":24,"den":1}}}
+},
+"lanes":{
+  "t2":{"sequence":"tl1","order":"i"},
+  "t3":{"sequence":"tl1","order":"r"},
+  "t4":{"sequence":"tl1","order":"v"},
+  "t5":{"sequence":"tl1","order":"x"},
+  "t18":{"sequence":"tl1","order":"9"},
+  "t20":{"sequence":"tl1","order":"m"}
+},
+"items":{
+  "c10":{"lane":"t2","start":0,"len":6350400000,"content":{"media":{"media":"m6"}},"name":"rui-rio-rainy-crossing-15s-final.mp4","sound":{"muted":true}},
+  "c14":{"lane":"t2","start":9172800000,"len":3528000000,"content":{"media":{"media":"m8"}},"name":"bridge1-rio-note-closeup-5s-final.mp4","sound":{"muted":true}},
+  "c16":{"lane":"t2","start":16228800000,"len":10584000000,"content":{"media":{"media":"m7"}},"name":"cyber-city-duo-shooting-15s-final.mp4","sound":{"fade_out":705600000,"muted":true}},
+  "c19":{"lane":"t18","start":0,"len":26812800000,"content":{"media":{"media":"m17"}},"name":"neon-encounter.wav","sound":{"fade_out":705600000}},
+  "c23":{"lane":"t2","start":12700800000,"len":3528000000,"content":{"media":{"media":"m22"}},"name":"bridge2-converge-pistol-v2-5s-final.mp4","sound":{"muted":true}},
+  "c25":{"lane":"t2","start":6350400000,"len":2822400000,"content":{"media":{"media":"m24"}},"name":"handoff-slowmo-interp-4s.mp4","sound":{"muted":true}}
+}
+}
